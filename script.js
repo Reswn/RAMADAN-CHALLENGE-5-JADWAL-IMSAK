@@ -123,13 +123,10 @@ function updateDateDisplay() {
   monthYear.textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
 }
 function updateStats() {
-  const now = new Date();
-  const dayOfMonth = now.getDate();
-  const ramadanDayNum = Math.min(dayOfMonth, 30);
-  const remaining = Math.max(30 - ramadanDayNum, 0);
-  infoDay.textContent = ramadanDayNum;
-  infoTomorrow.textContent = remaining;
-  infoRemaining.textContent = remaining;
+  // Fixed values as requested
+  infoDay.textContent = "20";
+  infoTomorrow.textContent = "21";
+  infoRemaining.textContent = "10";
 }
 function setupEventListeners() {
   citySelect.addEventListener("change", handleCityChange);
@@ -281,14 +278,14 @@ function renderSchedule(data, filterDate = "") {
     if (isToday) dateDisplay += ` <span class="today-badge">Hari Ini</span>`;
     if (isTomorrow) dateDisplay += ` <span class="tomorrow-badge">Besok</span>`;
     row.innerHTML = `
-<td>${dateDisplay}</td>
-<td class="time-cell">${item.imsak}</td>
-<td class="time-cell">${item.subuh}</td>
-<td class="time-cell ${isToday ? "current" : ""}">${item.dzuhur}</td>
-<td class="time-cell">${item.ashar}</td>
-<td class="time-cell">${item.maghrib}</td>
-<td class="time-cell">${item.isya}</td>
-`;
+      <td>${dateDisplay}</td>
+      <td class="time-cell">${item.imsak}</td>
+      <td class="time-cell">${item.subuh}</td>
+      <td class="time-cell ${isToday ? "current" : ""}">${item.dzuhur}</td>
+      <td class="time-cell">${item.ashar}</td>
+      <td class="time-cell">${item.maghrib}</td>
+      <td class="time-cell">${item.isya}</td>
+    `;
     tableBody.appendChild(row);
   });
 }

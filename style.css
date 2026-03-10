@@ -1,3 +1,8 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 :root {
   --primary: #065f46;
   --primary-hover: #047857;
@@ -1308,16 +1313,16 @@ body::before {
   transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(6, 95, 70, 0.45);
 }
-
 .table-container {
   overflow-x: auto;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card-alt);
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 thead {
   background: linear-gradient(135deg, var(--primary) 0%, #044e3a 100%);
@@ -1335,18 +1340,29 @@ th {
   text-align: left;
   border-bottom: 2px solid rgba(255, 255, 255, 0.18);
 }
+th:first-child {
+  width: 18%;
+}
+th:nth-child(2),
+th:nth-child(3),
+th:nth-child(4),
+th:nth-child(5),
+th:nth-child(6),
+th:nth-child(7) {
+  width: 13.66%;
+  text-align: center;
+}
 td {
   padding: 1rem 0.875rem;
   border-bottom: 1.5px solid var(--border);
   color: var(--text-primary);
   font-size: 0.875rem;
-}
-tbody tr {
-  transition: var(--transition);
-  background: var(--bg-card);
   position: relative;
 }
-tbody tr::before {
+td:first-child {
+  position: relative;
+}
+td:first-child::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1357,13 +1373,15 @@ tbody tr::before {
   transform: scaleY(0);
   transition: transform 0.3s ease;
 }
-tbody tr:hover::before {
+tbody tr:hover td:first-child::before {
   transform: scaleY(1);
 }
-tbody tr:hover {
+tbody tr {
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+tbody tr:hover td {
   background: var(--primary-soft);
-  transform: scale(1.008);
-  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.08);
 }
 tbody tr:last-child td {
   border-bottom: none;
@@ -1422,6 +1440,7 @@ tbody tr:last-child td {
   font-family: "Poppins", sans-serif;
   font-weight: 700;
   color: var(--accent);
+  text-align: center;
   position: relative;
 }
 .time-cell.current {

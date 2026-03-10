@@ -28,6 +28,7 @@ const notificationToast = document.getElementById("notificationToast");
 const notificationClose = document.getElementById("notificationClose");
 const searchDate = document.getElementById("searchDate");
 const exportBtn = document.getElementById("exportBtn");
+const scrollIndicator = document.getElementById("scrollIndicator");
 const prayerTimes = {
   imsak: document.getElementById("timeImsak"),
   subuh: document.getElementById("timeSubuh"),
@@ -47,7 +48,7 @@ const timelineLabels = {
 let cities = [];
 let currentCityId = null;
 let currentSchedule = null;
-let isDarkMode = localStorage.getItem("darkMode") === "true";
+let isDarkMode = localStorage.getItem("darkMode") !== "light";
 let autoRotateTimer = null;
 let autoRotateCountdown = 30;
 const AUTO_ROTATE_INTERVAL = 30;
@@ -59,23 +60,33 @@ document.addEventListener("DOMContentLoaded", () => {
   setupEventListeners();
   startCountdown();
   startAutoRotate();
+  setupScrollIndicator();
 });
+function setupScrollIndicator() {
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    scrollIndicator.style.width = scrollPercent + "%";
+  });
+}
 function applyDarkMode() {
   if (isDarkMode) {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.removeAttribute("data-theme");
     darkModeBtn.innerHTML = '<i class="bi bi-sun"></i>';
   } else {
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", "light");
     darkModeBtn.innerHTML = '<i class="bi bi-moon"></i>';
   }
 }
 function toggleDarkMode() {
   isDarkMode = !isDarkMode;
-  localStorage.setItem("darkMode", isDarkMode);
+  localStorage.setItem("darkMode", isDarkMode ? "dark" : "light");
   applyDarkMode();
   showNotification(
-    "Mode Gelap",
-    isDarkMode ? "Diaktifkan" : "Dinonaktifkan",
+    "Mode Tema",
+    isDarkMode ? "Mode Gelap Diaktifkan" : "Mode Terang Diaktifkan",
     "success"
   );
 }
@@ -109,20 +120,6 @@ function updateDateDisplay() {
   todayDisplay.textContent = `${days[now.getDay()]}, ${now.getDate()} ${
     months[now.getMonth()]
   } ${now.getFullYear()}`;
-  const monthNames = [
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-  ];
   monthYear.textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
 }
 function updateStats() {
@@ -130,7 +127,6 @@ function updateStats() {
   const dayOfMonth = now.getDate();
   const ramadanDayNum = Math.min(dayOfMonth, 30);
   const remaining = Math.max(30 - ramadanDayNum, 0);
-  const progress = Math.min(Math.round((ramadanDayNum / 30) * 100), 100);
   infoDay.textContent = ramadanDayNum;
   infoTomorrow.textContent = remaining;
   infoRemaining.textContent = remaining;
@@ -455,7 +451,7 @@ function handleExport() {
   const now = new Date();
   const monthName = months[now.getMonth()];
   const year = now.getFullYear();
-  let csvContent = "data:text/csv;charset=utf-8,";
+  let csvContent = "text/csv;charset=utf-8,";
   csvContent += "Tanggal,Imsak,Subuh,Dzuhur,Ashar,Maghrib,Isya\n";
   currentSchedule.jadwal.forEach((item) => {
     csvContent += `${item.tanggal},${item.imsak},${item.subuh},${item.dzuhur},${item.ashar},${item.maghrib},${item.isya}\n`;

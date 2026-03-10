@@ -1,9 +1,3 @@
-Berikut adalah draf **README.md** yang profesional, lengkap, dan siap digunakan untuk proyek *Ramadan Coding Challenge* Anda.
-
-Silakan salin kode di bawah ini dan simpan sebagai file `README.md` di root repository GitHub Anda.
-
-***
-
 # 🌙 Jadwal Imsakiyah & Dashboard Ramadhan 2026
 
 Proyek ini merupakan solusi untuk **Ramadan Coding Challenge ke-5**, sebuah aplikasi web dashboard modern untuk memantau jadwal sholat, countdown waktu berbuka/imsak, dan informasi progres ibadah selama bulan Ramadhan. Aplikasi ini dibangun dengan fokus pada performa, desain yang estetis (Modern Islamic UI), dan pengalaman pengguna yang interaktif.
